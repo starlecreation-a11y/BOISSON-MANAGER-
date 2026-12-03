@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="Gérez simplement votre stock de boissons.">
+  <title>Boisson Manager</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17231f;background:#f4f6f3;font-synthesis:none;text-rendering:optimizeLegibility;--green:#176b4b;--green-dark:#10543a;--muted:#718078;--line:#e4e9e5;--white:#fff;--red:#bd3c35}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.layout{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#10251f;color:#eef6f1;padding:28px 20px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:750;letter-spacing:-.4px}.brand-mark{display:grid;place-items:center;width:38px;height:38px;background:#1a7050;border-radius:12px;font-size:20px}.side-label{margin:46px 10px 12px;color:#91aaa0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}.nav-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;color:#d4e2db;font-size:14px}.nav-item.active{background:#1b3d31;color:#fff}.nav-icon{width:20px;text-align:center}.side-note{margin-top:auto;color:#98afa5;font-size:12px;line-height:1.6;padding:14px 10px;border-top:1px solid #294138}.main{margin-left:248px;padding:34px clamp(22px,5vw,64px) 60px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:30px}.eyebrow{color:var(--muted);font-size:13px;margin:0 0 7px}.heading{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-1px;margin:0;font-weight:750}.date{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}.stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 2px 6px #17231f05}.stat-label{color:var(--muted);font-size:13px}.stat-value{margin-top:11px;font-size:29px;font-weight:750;letter-spacing:-.8px}.stat-sub{font-size:12px;color:var(--muted);margin-top:4px}.stat-icon{float:right;width:38px;height:38px;display:grid;place-items:center;background:#edf5ef;border-radius:11px;font-size:18px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.toolbar h2{font-size:18px;margin:0;letter-spacing:-.3px}.actions{display:flex;gap:10px;align-items:center}.search{position:relative}.search input{width:220px;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:9px;background:#fff;outline:none}.search input:focus,.field input:focus,.field select:focus{border-color:#64a889;box-shadow:0 0 0 3px #176b4b17}.search span{position:absolute;left:12px;top:9px;color:#829088}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:650;font-size:13px}.btn-primary{background:var(--green);color:white}.btn-primary:hover{background:var(--green-dark)}.btn-light{background:#fff;border:1px solid var(--line);color:#35443c}.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 6px #17231f05}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;padding:14px 18px;font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);background:#fafbfa;border-bottom:1px solid var(--line)}td{padding:15px 18px;border-bottom:1px solid #edf0ed;font-size:13px}tbody tr:last-child td{border-bottom:0}.drink{display:flex;align-items:center;gap:11px;font-weight:650}.drink-icon{display:grid;place-items:center;width:37px;height:37px;background:#f2f6f2;border-radius:10px;font-size:19px}.muted{color:var(--muted)}.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:650}.badge:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}.badge-ok{background:#eaf5ee;color:#267348}.badge-low{background:#fff4df;color:#a2670a}.badge-empty{background:#fdecea;color:#b43e37}.row-actions{display:flex;gap:6px}.icon-btn{border:1px solid var(--line);background:#fff;color:#5e6b63;width:31px;height:31px;border-radius:8px}.icon-btn:hover{background:#f2f6f2}.empty{text-align:center;padding:44px 20px;color:var(--muted)}.empty strong{display:block;color:#34443b;margin-bottom:7px}.table-footer{display:flex;justify-content:space-between;padding:13px 17px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.overlay{position:fixed;inset:0;background:#0d1a15a6;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.open{display:flex}.modal{width:min(100%,460px);background:#fff;border-radius:16px;padding:24px;box-shadow:0 20px 70px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal h2{margin:0;font-size:20px}.close{border:0;background:#f1f4f1;width:32px;height:32px;border-radius:8px;font-size:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:650;color:#45534b}.field input,.field select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;outline:none;background:white}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}.toast{position:fixed;bottom:22px;right:22px;background:#173c2e;color:white;padding:12px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 25px #0002;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:850px){.sidebar{width:74px;padding:22px 12px;align-items:center}.brand{font-size:0}.brand-mark{flex:none}.side-label,.nav-item span:not(.nav-icon),.side-note{display:none}.side-label{margin:35px 0 10px}.nav-item{justify-content:center;width:48px;padding:13px 0;margin:3px 0}.main{margin-left:74px;padding:28px 22px 45px}.stats{gap:10px}.stat{padding:16px}.stat-value{font-size:24px}}
+    @media(max-width:580px){.main{padding:23px 14px 35px}.topbar{align-items:flex-start}.date{display:none}.stats{grid-template-columns:1fr}.stat{padding:14px 17px}.stat-value{margin-top:6px}.toolbar{align-items:flex-start;flex-direction:column}.actions{width:100%}.search{flex:1}.search input{width:100%}.actions>.btn{white-space:nowrap}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.table-footer{gap:8px;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation principale">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">🥤</span>Boisson Manager</div>
+      <div class="side-label">Gestion</div>
+      <div class="nav-item active"><span class="nav-icon" aria-hidden="true">▦</span><span>Inventaire</span></div>
+      <div class="side-note">Suivez vos boissons et gardez un œil sur les niveaux de stock.</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">Gestion de stock</p><h1 class="heading">Inventaire des boissons</h1></div>
+        <div class="date" id="today"></div>
+      </header>
+      <section class="stats" aria-label="Résumé du stock">
+        <article class="stat"><span class="stat-icon" aria-hidden="true">🥤</span><div class="stat-label">Références</div><div class="stat-value" id="countDrinks">0</div><div class="stat-sub">boissons dans l'inventaire</div></article>
+        <article class="stat"><span class="stat-icon" aria-hidden="true">📦</span><div class="stat-label">Unités en stock</div><div class="stat-value" id="countUnits">0</div><div class="stat-sub">toutes boissons confondues</div></article>
+        <article class="stat"><span class="stat-icon" aria-hidden="true">⚠️</span><div class="stat-label">Stock faible</div><div class="stat-value" id="countLow">0</div><div class="stat-sub">5 unités ou moins</div></article>
+      </section>
+      <section aria-labelledby="inventory-title">
+        <div class="toolbar"><h2 id="inventory-title">Toutes les boissons</h2><div class="actions"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher…" aria-label="Rechercher une boisson"></label><button class="btn btn-primary" id="addBtn">＋ Ajouter</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Boisson</th><th>Catégorie</th><th>Prix unitaire</th><th>Quantité</th><th>État du stock</th><th>Actions</th></tr></thead><tbody id="drinkRows"></tbody></table><div class="empty" id="emptyState" hidden><strong>Aucune boisson pour le moment</strong>Ajoutez votre première boisson pour commencer.</div><div class="table-footer"><span id="resultCount">0 boisson</span><span>Les données sont enregistrées sur cet appareil</span></div></div>
+      </section>
+    </main>
+  </div>
+  <div class="overlay" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <form class="modal" id="drinkForm">
+      <div class="modal-head"><h2 id="dialogTitle">Ajouter une boisson</h2><button class="close" type="button" id="closeBtn" aria-label="Fermer">×</button></div>
+      <input type="hidden" id="drinkId">
+      <div class="form-grid">
+        <div class="field full"><label for="name">Nom de la boisson</label><input id="name" name="name" placeholder="Ex. Jus d'orange" required maxlength="60"></div>
+        <div class="field"><label for="category">Catégorie</label><select id="category" name="category"><option>Jus</option><option>Eau</option><option>Soda</option><option>Thé</option><option>Café</option><option>Énergisante</option><option>Autre</option></select></div>
+        <div class="field"><label for="price">Prix unitaire (€)</label><input id="price" name="price" type="number" min="0" step="0.01" placeholder="0,00" required></div>
+        <div class="field full"><label for="quantity">Quantité en stock</label><input id="quantity" name="quantity" type="number" min="0" step="1" placeholder="0" required></div>
+      </div>
+      <div class="modal-actions"><button class="btn btn-light" type="button" id="cancelBtn">Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (()=>{
+      const STORAGE_KEY='boisson-manager-inventory-v1';
+      const $=id=>document.getElementById(id);
+      let drinks=[];
+      try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');drinks=Array.isArray(saved)?saved:[]}catch{drinks=[]}
+      $('today').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+      const money=value=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(Number(value)||0);
+      const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(drinks))}
+      function render(){
+        const query=$('search').value.trim().toLocaleLowerCase('fr');
+        const filtered=drinks.filter(d=>`${d.name} ${d.category}`.toLocaleLowerCase('fr').includes(query));
+        $('countDrinks').textContent=drinks.length;
+        $('countUnits').textContent=drinks.reduce((sum,d)=>sum+(Number(d.quantity)||0),0);
+        $('countLow').textContent=drinks.filter(d=>Number(d.quantity)<=5).length;
+        $('resultCount').textContent=`${filtered.length} boisson${filtered.length!==1?'s':''}`;
+        $('emptyState').hidden=filtered.length>0;
+        $('drinkRows').innerHTML=filtered.map(d=>{
+          const qty=Number(d.quantity)||0;
+          const status=qty===0?['badge-empty','Épuisé']:qty<=5?['badge-low','Stock faible']:['badge-ok','En stock'];
+          return `<tr><td><div class="drink"><span class="drink-icon" aria-hidden="true">${esc(d.emoji||'🥤')}</span>${esc(d.name)}</div></td><td>${esc(d.category)}</td><td>${money(d.price)}</td><td><strong>${qty}</strong> <span class="muted">unité${qty!==1?'s':''}</span></td><td><span class="badge ${status[0]}">${status[1]}</span></td><td><div class="row-actions"><button class="icon-btn" type="button" data-action="edit" data-id="${esc(d.id)}" aria-label="Modifier ${esc(d.name)}" title="Modifier">✎</button><button class="icon-btn" type="button" data-action="delete" data-id="${esc(d.id)}" aria-label="Supprimer ${esc(d.name)}" title="Supprimer">⌫</button></div></td></tr>`
+        }).join('');
+      }
+      let toastTimer;
+      function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
+      function closeDialog(){$('dialog').classList.remove('open')}
+      function openDialog(drink){$('drinkForm').reset();$('drinkId').value=drink?.id||'';$('dialogTitle').textContent=drink?'Modifier la boisson':'Ajouter une boisson';if(drink){$('name').value=drink.name;$('category').value=drink.category;$('price').value=drink.price;$('quantity').value=drink.quantity}$('dialog').classList.add('open');$('name').focus()}
+      $('addBtn').addEventListener('click',()=>openDialog());
+      $('closeBtn').addEventListener('click',closeDialog);$('cancelBtn').addEventListener('click',closeDialog);
+      $('dialog').addEventListener('click',event=>{if(event.target===$('dialog'))closeDialog()});
+      document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDialog()});
+      $('search').addEventListener('input',render);
+      $('drinkRows').addEventListener('click',event=>{
+        const button=event.target.closest('button[data-action]');if(!button)return;
+        const drink=drinks.find(item=>item.id===button.dataset.id);if(!drink)return;
+        if(button.dataset.action==='edit')openDialog(drink);
+        if(button.dataset.action==='delete'&&confirm(`Supprimer « ${drink.name} » de l'inventaire ?`)){drinks=drinks.filter(item=>item.id!==drink.id);persist();render();toast('Boisson supprimée.')}
+      });
+      $('drinkForm').addEventListener('submit',event=>{
+        event.preventDefault();const id=$('drinkId').value;
+        const data={id:id||`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,name:$('name').value.trim(),category:$('category').value,price:Number($('price').value),quantity:Math.max(0,Math.floor(Number($('quantity').value))),emoji:'🥤'};
+        if(!data.name)return;
+        if(id){drinks=drinks.map(item=>item.id===id?{...item,...data}:item);toast('Boisson mise à jour.')}else{drinks.unshift(data);toast('Boisson ajoutée à l’inventaire.')}
+        persist();render();closeDialog();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
